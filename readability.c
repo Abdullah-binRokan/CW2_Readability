@@ -22,6 +22,7 @@ float get_reading_level(string text)
 {
     int letters = 0;
     int words = 1;
+    int sentences = 0;
     for (int i = 0, length = strlen(text); i < length; i++)
     {
         // count letters
@@ -40,8 +41,14 @@ float get_reading_level(string text)
             }
             words += 1;
         }
+
+        // Count sentences based on some punctuation
+        if (text[i] == '.' || text[i] == '!' || text[i] == '?')
+        {
+            sentences += 1;
+        }
     }
-    printf("words: %i\n", words);
+    printf("sentences: %i\n", sentences);
     // calculate the averages of letters and sentences per 100 words
     // return the Coleman-Liau index (index = 0.0588 * L - 0.296 * S - 15.8)
 }
