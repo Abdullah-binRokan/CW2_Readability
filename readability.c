@@ -21,15 +21,27 @@ int main(void)
 float get_reading_level(string text)
 {
     int letters = 0;
+    int words = 1;
     for (int i = 0, length = strlen(text); i < length; i++)
     {
-        // count letters, words, and sentences
+        // count letters
         if (isalpha(text[i]))
         {
             letters += 1;
         }
+
+        // count words based on spaces 
+        if (isspace(text[i]))
+        {
+            // handle edge case when there are consecutive spaces
+            if (isspace(text[i-1]))
+            {
+                continue;
+            }
+            words += 1;
+        }
     }
-    printf("letters: %i\n", letters);
+    printf("words: %i\n", words);
     // calculate the averages of letters and sentences per 100 words
     // return the Coleman-Liau index (index = 0.0588 * L - 0.296 * S - 15.8)
 }
