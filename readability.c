@@ -50,8 +50,8 @@ float get_reading_level(string text)
         }
     }
     // calculate the averages of letters and sentences per 100 words
-    float letters_avg = (letters / words) * 100;
-    float sentences_avg = (sentences / words) * 100;
+    float letters_avg = ((float) letters / words) * 100;
+    float sentences_avg = ((float) sentences / words) * 100;
     // return the Coleman-Liau index (index = 0.0588 * L - 0.296 * S - 15.8)
     return 0.0588 * letters_avg - 0.296 * sentences_avg - 15.8;
 }
