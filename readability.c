@@ -13,6 +13,7 @@ int main(void)
 
     // Compute the reading level
     float reading_level = get_reading_level(text);
+    printf("Index: %f\n", reading_level);
 
     // Print the grade level
 }
@@ -48,9 +49,11 @@ float get_reading_level(string text)
             sentences += 1;
         }
     }
-    printf("sentences: %i\n", sentences);
     // calculate the averages of letters and sentences per 100 words
+    float letters_avg = (letters / words) * 100;
+    float sentences_avg = (sentences / words) * 100;
     // return the Coleman-Liau index (index = 0.0588 * L - 0.296 * S - 15.8)
+    return 0.0588 * letters_avg - 0.296 * sentences_avg - 15.8;
 }
 
 // Define print_grade_level helper function
