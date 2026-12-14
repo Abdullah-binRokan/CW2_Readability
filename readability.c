@@ -1,10 +1,12 @@
 #include <cs50.h>
 #include <ctype.h>
-#include <string.h>
+#include <math.h>
 #include <stdio.h>
+#include <string.h>
 
 // declare function (prototype)
 float get_reading_level(string text);
+void print_grade_level(float index);
 
 int main(void)
 {
@@ -13,9 +15,9 @@ int main(void)
 
     // Compute the reading level
     float reading_level = get_reading_level(text);
-    printf("Index: %f\n", reading_level);
 
     // Print the grade level
+    print_grade_level(reading_level);
 }
 
 // Define get_reading_level helper function
@@ -36,7 +38,7 @@ float get_reading_level(string text)
         if (isspace(text[i]))
         {
             // handle edge case when there are consecutive spaces
-            if (isspace(text[i-1]))
+            if (isspace(text[i - 1]))
             {
                 continue;
             }
@@ -57,9 +59,19 @@ float get_reading_level(string text)
 }
 
 // Define print_grade_level helper function
-    // if grade_level < 1
-        // print "Before Grade 1"
-    // else if grade_level >= 16
-        // print "Grade 16+"
-    // else
-        // print grade_level rounded to nearest integer
+void print_grade_level(float index)
+{
+    if (index < 1)
+    {
+        printf("Before Grade 1\n");
+    }
+    else if (index >= 16)
+    {
+        printf("Grade 16+\n");
+    }
+    else
+    {
+        // print grade level rounded to nearest integer
+        printf("Grade %i\n", (int) round(index));
+    }
+}
